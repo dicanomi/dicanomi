@@ -483,16 +483,16 @@
     const nCloud = vis.filter((c) => c.g === "cloud").length, nEnv = vis.filter((c) => c.g === "env").length;
     const row = (r, cls = "row") => `<tr class="${cls}"><td>${r[0]}</td>${COLS.map((c, i) => cell("td", c, r[i + 1])).join("")}</tr>`;
     d.innerHTML = `<table class="tbl" aria-label="Compare plans">
-      <colgroup><col style="width:19%">${COLS.map((c) => `<col data-g="${c.g}">`).join("")}</colgroup>
+      <colgroup><col style="width:21.875%">${COLS.map((c) => `<col data-g="${c.g}">`).join("")}</colgroup>
       <thead>
         <tr class="grp"><td></td>
           ${nCloud ? `<th colspan="${nCloud}" scope="colgroup"><span>ON DIAGRID CLOUD</span></th>` : ""}
-          ${nEnv ? `<th colspan="${nEnv}" scope="colgroup" class="pad"><span>IN YOUR ENVIRONMENT</span></th>` : ""}
+          ${nEnv ? `<th colspan="${nEnv}" scope="colgroup"><span>IN YOUR ENVIRONMENT</span></th>` : ""}
         </tr>
         <tr class="head-row"><td></td>${COLS.map((c) => cell("th", c, `<strong>${PLANS[c.k].name}${PLANS[c.k].badge ? ' <span class="badge">POPULAR</span>' : ""}</strong><span class="num">${headPrice(c.k)}</span>`, "col-head")).join("")}</tr>
       </thead>
       <tbody>${ROWS.map((r) => row(r)).join("")}</tbody>
-      <tbody class="extra" ${cmpOpen ? "" : "hidden"}>${EXTRA.map((r) => r.length === 1 ? `<tr class="sect"><td colspan="6">${r[0]}</td></tr>` : row(r)).join("")}</tbody>
+      <tbody class="extra" ${cmpOpen ? "" : "hidden"}>${EXTRA.map((r) => r.length === 1 ? `<tr class="sect"><td>${r[0]}</td>${COLS.map((c) => cell("td", c, "")).join("")}</tr>` : row(r)).join("")}</tbody>
       <tbody><tr class="ctas"><td></td>${COLS.map((c) => cell("td", c, `<a class="btn ${["free", "plus"].includes(c.k) ? "btn--primary" : "btn--ghost"}" href="#">${PLANS[c.k].cta}</a>`)).join("")}</tr></tbody>
     </table>
     <div class="tbl-foot"><button class="more" aria-expanded="${cmpOpen}" data-cmp-more>${cmpOpen ? "Show fewer" : "Show every limit"}${ICON.arrow}</button><span>* Estimates. Workflow length and parallelism change how many fit.</span></div>`;

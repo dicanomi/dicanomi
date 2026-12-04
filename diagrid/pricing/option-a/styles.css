@@ -241,7 +241,7 @@ table { border-collapse: collapse; width: 100%; }
 .cards { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 0; }
 @media (max-width: 1079.98px) { .cards { display: none !important; } }
 .card {
-  position: relative; display: flex; flex-direction: column; min-height: 330px;
+  position: relative; display: flex; flex-direction: column; min-height: 384px;
   padding: 22px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--bg);
   transition: border-color var(--t) var(--ease), background-color var(--t) var(--ease), box-shadow var(--t-slow) var(--ease), transform var(--t) var(--ease);
 }
@@ -250,7 +250,7 @@ table { border-collapse: collapse; width: 100%; }
   box-shadow: 0 0 0 .5px var(--green), 0 24px 48px -24px rgba(65,189,155,.28);
 }
 @media (hover: hover) and (pointer: fine) {
-  .card:not(.is-active):hover { border-color: var(--line-hi); background: #080a09; transform: translateY(-2px); }
+  .card:not(.is-active):hover { border-color: var(--line-hi); background: #080a09; }
 }
 .card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 21px; }
 .card__name { font: 600 1rem/1.3 var(--sans); }
@@ -260,11 +260,14 @@ table { border-collapse: collapse; width: 100%; }
 .card:has(.card__select:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
 .badge { font: 500 0.5625rem/1 var(--mono); letter-spacing: .08em; padding: 4px 7px; border-radius: 99px; background: var(--green); color: var(--ink); }
 .card__from { margin-top: 8px; font: 400 0.625rem/1.3 var(--mono); color: var(--muted); min-height: 13px; }
-.card__price { display: flex; align-items: baseline; font: 600 1.75rem/1.2 var(--display); letter-spacing: -0.02em; margin-top: 2px; transition: font-size var(--t) var(--ease); }
-.card.is-active .card__price { font-size: 2.5rem; letter-spacing: -0.03em; }
+/* The price box has a fixed height and scales with transform, so the card's
+   lines never move when the selection changes. */
+.card__price { display: flex; align-items: baseline; height: 50px; margin-top: 2px; font: 600 2.5rem/1.2 var(--display); letter-spacing: -0.03em;
+  transform: scale(.7); transform-origin: 0 85%; transition: transform var(--t-slow) var(--ease-out); will-change: transform; }
+.card.is-active .card__price { transform: none; }
 .card__per { font-size: .5em; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 2px; }
 .card__note { margin-top: 6px; font-size: var(--fs-xs); line-height: 1.4; color: var(--muted); min-height: 2.8em; }
-.card__cap { margin-top: 6px; font-size: var(--fs-sm); color: rgba(248,251,250,.85); }
+.card__cap { margin-top: 6px; min-height: 2.7em; line-height: 1.35; font-size: var(--fs-sm); color: rgba(248,251,250,.85); transition: color var(--t) var(--ease); }
 .card.is-active .card__cap { color: var(--green); font-weight: 600; }
 .card__feat { margin-top: 10px; display: grid; gap: 8px; }
 .card__feat li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-xs); color: rgba(248,251,250,.85); }

@@ -360,6 +360,9 @@
       api = a;
       ({ $, $$, fmt, reduce, desk, isDesk, ICON, DED, BYOC, BYOC_EQ, state, swapText, transition, announce, bindSeg } = a);
       Object.assign(state, { track: "cloud", idx: 0, last: { cloud: 0, env: 0, ded: 2, byoc: 0 } });
+      // presentation previews set a starting position, e.g. window.name "comp:env:2"
+      const pre = /^comp:(cloud|env):(\d+)/.exec(window.name);
+      if (pre) { state.track = pre[1]; state.idx = +pre[2]; state.last[pre[1]] = +pre[2]; }
       rulersEl = $("[data-rulers]"); cardsEl = $("[data-cards]"); liveEl = $("[data-live]");
       syncModel = bindSeg($("[data-model-switch]"), "data-model", (val) => {
         if (state.track === val) return;

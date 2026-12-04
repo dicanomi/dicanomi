@@ -31,6 +31,9 @@
   const state = { billing: "yearly" };
   const isDesk = () => desk.matches;
   const hero = window.PricingHero;
+  // Inside a presentation slide the page runs as a still preview (iframe name "comp…").
+  const embed = window.name.startsWith("comp");
+  if (embed) document.documentElement.classList.add("is-embed");
 
   // ── helpers ─────────────────────────────────────────────────────────
   function swapText(el, text, cls = "price-swap") {

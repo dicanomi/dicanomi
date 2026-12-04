@@ -328,3 +328,7 @@ table { border-collapse: collapse; width: 100%; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: var(--ease); }
+
+/* still preview inside the presentation */
+.is-embed { scroll-behavior: auto; }
+.is-embed .sticky, .is-embed .topnav { display: none !important; }
